@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "./";
+
+message LoginReq {
+  string name = 1;
+  string password = 2;
+}
+
+message LoginResp {
+  string msg = 1;
+  int64 code =2;
+}
+message GoodsAddReq {
+  string name = 1;
+  fixed32 price= 2;
+  int64 num = 3;
+}
+
+message GoodsAddResp {
+  string msg = 1;
+  int64 code =2;
+}
+message GoodsDeleteReq {
+  int64 id =1;
+}
+
+message GoodsDeleteResp {
+  string msg = 1;
+  int64 code =2;
+}
+message GoodsUpdateReq {
+  int64 id =1;
+  string name = 2;
+  fixed32 price= 3;
+  int64 num = 4;
+}
+
+message GoodsUpdateResp {
+  string msg = 1;
+  int64 code =2;
+}
+service User {
+  rpc Login(LoginReq) returns (LoginResp);
+  rpc GoodsAdd(GoodsAddReq) returns (GoodsAddResp);
+  rpc GoodsDelete(GoodsDeleteReq) returns (GoodsDeleteResp);
+  rpc GoodsUpdate(GoodsUpdateReq) returns (GoodsUpdateResp);
+}
